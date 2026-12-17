@@ -1,24 +1,23 @@
-﻿namespace WebApi_video.Models
+namespace EmployeeManagement.Api.Models;
+
+/// <summary>
+/// Generic wrapper that standardizes API service responses.
+/// </summary>
+/// <typeparam name="T">Type of the data carried by the response.</typeparam>
+public class ServiceResponse<T>
 {
     /// <summary>
-    /// Classe genérica para padronizar as respostas de serviço da API.
+    /// Data returned by the operation.
     /// </summary>
-    /// <typeparam name="T">Tipo de dado contido na resposta.</typeparam>
-    public class ServiceResponse<T>
-    {
-        /// <summary>
-        /// Dados retornados pela operação.
-        /// </summary>
-        public T? Dados { get; set; }
-        
-        /// <summary>
-        /// Mensagem descritiva da operação, útil para feedback ao cliente.
-        /// </summary>
-        public string Mensagem { get; set; } = string.Empty;
+    public T? Data { get; set; }
 
-        /// <summary>
-        /// Indica se a operação foi executada com sucesso.
-        /// </summary>
-        public bool Sucesso { get; set; } = true;
-    }
+    /// <summary>
+    /// Descriptive message about the operation, useful as client feedback.
+    /// </summary>
+    public string Message { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Whether the operation succeeded.
+    /// </summary>
+    public bool Success { get; set; } = true;
 }

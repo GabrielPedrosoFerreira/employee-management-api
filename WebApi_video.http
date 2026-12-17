@@ -1,6 +1,0 @@
-@WebApi_video_HostAddress = http://localhost:5000
-
-GET {{WebApi_video_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

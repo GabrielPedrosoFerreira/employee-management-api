@@ -1,24 +1,24 @@
 using Microsoft.EntityFrameworkCore;
-using WebApi_video.Models;
+using EmployeeManagement.Api.Models;
 
-namespace WebApi_video.DataContext
+namespace EmployeeManagement.Api.DataContext;
+
+/// <summary>
+/// Application database context. Manages the SQL Server connection
+/// and exposes the DbSets used by Entity Framework Core.
+/// </summary>
+public class ApplicationDbContext : DbContext
 {
     /// <summary>
-    /// Contexto do banco de dados da aplicação. Gerencia a conexão com o SQL Server
-    /// e expõe os DbSets utilizados pelo Entity Framework Core.
+    /// Initializes the context with the options provided by dependency injection.
     /// </summary>
-    public class ApplicationDbContext : DbContext
+    /// <param name="options">DbContext options, including the connection string.</param>
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
     {
-        /// <summary>
-        /// Inicializa o contexto com as opções de configuração fornecidas pela injeção de dependência.
-        /// </summary>
-        /// <param name="options">Opções de configuração do DbContext, incluindo a connection string.</param>
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
-        {}
-
-        /// <summary>
-        /// Representa a tabela de funcionários no banco de dados.
-        /// </summary>
-        public DbSet<FuncionarioModels> Funcionarios { get; set; }
     }
+
+    /// <summary>
+    /// Employees table.
+    /// </summary>
+    public DbSet<Employee> Employees { get; set; }
 }
