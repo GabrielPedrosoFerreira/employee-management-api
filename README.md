@@ -1,194 +1,195 @@
-# Funcionario-WebAPI
+# Employee Management API
 
-API REST para gerenciamento de funcionários construída com **.NET 10** e **ASP.NET Core**. Implementa operações CRUD completas com padrão de serviço, respostas padronizadas e documentação via Swagger.
+![.NET](https://img.shields.io/badge/.NET-10-512BD4)
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-10-512BD4)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927)
 
-## Tecnologias
+REST API for employee management built with **.NET 10** and **ASP.NET Core**. It implements full CRUD (Create, Read, Update, Delete) operations with a service layer, standardized responses, soft deactivation and interactive documentation via Swagger/OpenAPI.
 
-| Tecnologia            | Versão | Finalidade                        |
-| --------------------- | ------ | --------------------------------- |
-| .NET / ASP.NET Core   | 10     | Framework principal               |
-| Entity Framework Core | latest | ORM para acesso ao banco de dados |
-| SQL Server            | -      | Banco de dados relacional         |
-| Swagger / OpenAPI     | -      | Documentação interativa da API    |
+**Keywords:** C# · .NET 10 · ASP.NET Core · RESTful Application Programming Interface (REST API) · Entity Framework Core (EF Core) · SQL Server · Swagger/OpenAPI · Dependency Injection · Layered Architecture
 
-## Arquitetura
+## Tech stack
 
-O projeto segue uma arquitetura em camadas com separação de responsabilidades:
+| Technology            | Version | Purpose                                 |
+| --------------------- | ------- | --------------------------------------- |
+| .NET / ASP.NET Core   | 10      | Main framework                          |
+| Entity Framework Core | 10      | Object-relational mapper (ORM)          |
+| SQL Server            | -       | Relational database                     |
+| Swagger / OpenAPI     | -       | Interactive API documentation           |
+
+## Architecture
+
+The project uses a simple layered architecture with clear separation of responsibilities:
 
 ```text
-WebApi_video/
+.
 ├── Controllers/
-│   └── FuncionarioController.cs     # Camada de apresentação — expõe os endpoints HTTP
-├── Service/
-│   └── FuncionarioService/
-│       ├── IFuncionarioInterface.cs  # Contrato (interface) do serviço
-│       └── FuncionarioService.cs    # Implementação da lógica de negócio
+│   └── EmployeesController.cs     # Presentation layer: exposes the HTTP endpoints
+├── Services/
+│   ├── IEmployeeService.cs        # Service contract
+│   └── EmployeeService.cs         # Business logic implementation
 ├── Models/
-│   ├── FuncionarioModels.cs         # Entidade / DTO principal
-│   └── ServiceResponse.cs          # Wrapper genérico de resposta da API
+│   ├── Employee.cs                # Main entity / DTO
+│   └── ServiceResponse.cs         # Generic API response wrapper
 ├── Enums/
-│   ├── DepartamentoEnum.cs          # Enum de departamentos
-│   └── TurnoEnum.cs                 # Enum de turnos de trabalho
+│   ├── Department.cs              # Departments
+│   └── WorkShift.cs               # Work shifts
 ├── DataContext/
-│   └── ApplicationDbContext.cs      # Contexto do Entity Framework Core
-├── Migrations/                      # Migrações geradas pelo EF Core
-└── Program.cs                       # Configuração e inicialização da aplicação
+│   └── ApplicationDbContext.cs    # Entity Framework Core context
+├── Migrations/                    # EF Core migrations
+└── Program.cs                     # Application setup and startup
 ```
 
-## Modelo de Dados
+## Data model
 
-### FuncionarioModels
+### Employee
 
-| Campo         | Tipo             | Descrição                                         |
-| ------------- | ---------------- | ------------------------------------------------- |
-| Id            | int              | Identificador único (chave primária)              |
-| Nome          | string           | Nome do funcionário                               |
-| Sobrenome     | string           | Sobrenome do funcionário                          |
-| Departamento  | DepartamentoEnum | Departamento ao qual pertence                     |
-| Turno         | TurnoEnum        | Turno de trabalho                                 |
-| Ativo         | bool             | Status ativo (`true`) / inativo (`false`)         |
-| DataCriacao   | DateTime         | Data e hora de criação do registro                |
-| DataAlteracao | DateTime         | Data e hora da última alteração                   |
+| Field      | Type       | Description                                  |
+| ---------- | ---------- | -------------------------------------------- |
+| Id         | int        | Unique identifier (primary key)              |
+| FirstName  | string     | Employee first name                          |
+| LastName   | string     | Employee last name                           |
+| Department | Department | Department the employee belongs to           |
+| Shift      | WorkShift  | Work shift                                   |
+| IsActive   | bool       | Active (`true`) / inactive (`false`)         |
+| CreatedAt  | DateTime   | Date and time the record was created         |
+| UpdatedAt  | DateTime   | Date and time of the last update             |
 
 ### ServiceResponse\<T\>
 
-Todas as respostas da API são encapsuladas neste wrapper genérico:
+Every API response is wrapped in this generic envelope:
 
 ```json
 {
-  "dados": { },
-  "mensagem": "string",
-  "sucesso": true
+  "data": { },
+  "message": "string",
+  "success": true
 }
 ```
 
-| Campo    | Tipo   | Descrição                                    |
-| -------- | ------ | -------------------------------------------- |
-| Dados    | T?     | Dados retornados pela operação               |
-| Mensagem | string | Mensagem descritiva (erros, avisos, etc.)    |
-| Sucesso  | bool   | Indica se a operação foi executada com êxito |
+| Field   | Type   | Description                                 |
+| ------- | ------ | ------------------------------------------- |
+| Data    | T?     | Data returned by the operation              |
+| Message | string | Descriptive message (errors, warnings, etc.) |
+| Success | bool   | Whether the operation succeeded             |
 
 ## Enums
 
-### DepartamentoEnum
+### Department
 
-| Valor | Nome        | Descrição                                 |
-| ----- | ----------- | ----------------------------------------- |
-| 1     | Rh          | Recursos Humanos — gestão de pessoal      |
-| 2     | Financeiro  | Financeiro — gestão financeira            |
-| 3     | Compras     | Compras — aquisições                      |
-| 4     | Atendimento | Atendimento — relacionamento com clientes |
-| 5     | Zeladoria   | Zeladoria — limpeza e manutenção          |
+| Value | Name            | Description                               |
+| ----- | --------------- | ----------------------------------------- |
+| 1     | HumanResources  | People management                         |
+| 2     | Finance         | Financial management                      |
+| 3     | Purchasing      | Procurement                               |
+| 4     | CustomerService | Customer relationships                    |
+| 5     | Facilities      | Cleaning and maintenance                  |
 
-### TurnoEnum
+### WorkShift
 
-| Valor | Nome  | Horário    |
-| ----- | ----- | ---------- |
-| 1     | Manha | 06h às 14h |
-| 2     | Tarde | 14h às 22h |
-| 3     | Noite | 22h às 06h |
+| Value | Name      | Hours          |
+| ----- | --------- | -------------- |
+| 1     | Morning   | 6 AM to 2 PM   |
+| 2     | Afternoon | 2 PM to 10 PM  |
+| 3     | Night     | 10 PM to 6 AM  |
 
 ## Endpoints
 
-Base URL: `/api/Funcionario`
+Base URL: `/api/employees`
 
-| Método     | Rota                          | Descrição                                       | Retorno                              |
-| ---------- | ----------------------------- | ----------------------------------------------- | ------------------------------------ |
-| `GET`      | `/`                           | Lista todos os funcionários cadastrados         | `ServiceResponse<List<Funcionario>>` |
-| `GET`      | `/{id}`                       | Busca um funcionário pelo ID                    | `ServiceResponse<Funcionario>`       |
-| `POST`     | `/`                           | Cadastra um novo funcionário                    | `ServiceResponse<List<Funcionario>>` |
-| `PUT`      | `/`                           | Atualiza os dados de um funcionário existente   | `ServiceResponse<List<Funcionario>>` |
-| `PUT`      | `/inativaFuncionario?id={id}` | Inativa um funcionário (define `Ativo = false`) | `ServiceResponse<List<Funcionario>>` |
-| `DELETE`   | `/{id}`                       | Remove um funcionário pelo ID                   | `ServiceResponse<List<Funcionario>>` |
+| Method   | Route              | Description                                       | Returns                            |
+| -------- | ------------------ | ------------------------------------------------- | ---------------------------------- |
+| `GET`    | `/`                | Lists all registered employees                    | `ServiceResponse<List<Employee>>`  |
+| `GET`    | `/{id}`            | Gets an employee by ID                            | `ServiceResponse<Employee>`        |
+| `POST`   | `/`                | Registers a new employee                          | `ServiceResponse<List<Employee>>`  |
+| `PUT`    | `/`                | Updates an existing employee                      | `ServiceResponse<List<Employee>>`  |
+| `PUT`    | `/{id}/deactivate` | Deactivates an employee (sets `IsActive = false`) | `ServiceResponse<List<Employee>>`  |
+| `DELETE` | `/{id}`            | Deletes an employee by ID                         | `ServiceResponse<List<Employee>>`  |
 
-### Exemplo de requisição — Criar funcionário
+### Example request: create an employee
 
 ```http
-POST /api/Funcionario
+POST /api/employees
 Content-Type: application/json
 
 {
-  "nome": "João",
-  "sobrenome": "Silva",
-  "departamento": "Financeiro",
-  "turno": "Manha",
-  "ativo": true
+  "firstName": "John",
+  "lastName": "Smith",
+  "department": "Finance",
+  "shift": "Morning",
+  "isActive": true
 }
 ```
 
-### Exemplo de resposta
+### Example response
 
 ```json
 {
-  "dados": [
+  "data": [
     {
       "id": 1,
-      "nome": "João",
-      "sobrenome": "Silva",
-      "departamento": "Financeiro",
-      "turno": "Manha",
-      "ativo": true,
-      "dataCriacao": "2026-03-17T10:00:00",
-      "dataAlteracao": "2026-03-17T10:00:00"
+      "firstName": "John",
+      "lastName": "Smith",
+      "department": "Finance",
+      "shift": "Morning",
+      "isActive": true,
+      "createdAt": "2026-03-17T10:00:00",
+      "updatedAt": "2026-03-17T10:00:00"
     }
   ],
-  "mensagem": "",
-  "sucesso": true
+  "message": "",
+  "success": true
 }
 ```
 
-## Como Executar
+## Getting started
 
-### Pré-requisitos
+### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- SQL Server (local ou remoto)
+- SQL Server (LocalDB works out of the box)
+- EF Core CLI: `dotnet tool install --global dotnet-ef`
 
-### Passo a passo
+### Steps
 
-1. Clone o repositório:
+1. Clone the repository:
 
    ```bash
-   git clone https://github.com/GabrielPedrosoFerreira/Funcionario-WebAPI.git
-   cd Funcionario-WebAPI/WebApi_video
+   git clone https://github.com/GabrielPedrosoFerreira/employee-management-api.git
+   cd employee-management-api
    ```
 
-2. Configure a connection string em `appsettings.json`:
+2. The default connection string in `appsettings.json` points to SQL Server LocalDB with Windows authentication. To use another server, override it locally with User Secrets instead of editing `appsettings.json`:
 
-   ```json
-   {
-     "ConnectionStrings": {
-       "DefaultConnection": "Server=SEU_SERVIDOR;Database=FuncionarioDB;Trusted_Connection=True;TrustServerCertificate=True;"
-     }
-   }
+   ```bash
+   dotnet user-secrets init
+   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your-connection-string>"
    ```
 
-3. Execute as migrações para criar o banco de dados:
+3. Apply the migrations to create the database:
 
    ```bash
    dotnet ef database update
    ```
 
-4. Inicie a aplicação:
+4. Run the application:
 
    ```bash
    dotnet run
    ```
 
-5. Acesse a documentação interativa no Swagger:
+5. Open the interactive Swagger documentation:
 
    ```text
-   https://localhost:{porta}/swagger
+   http://localhost:5000/swagger
    ```
 
-   > A rota raiz `/` redireciona automaticamente para o Swagger em ambiente de desenvolvimento.
+   > In the development environment, the root route `/` redirects to Swagger.
 
-## Injeção de Dependência
+## Dependency injection
 
-O serviço é registrado com tempo de vida **Scoped** no `Program.cs`:
+The service is registered with a **scoped** lifetime in `Program.cs`, so a new instance is created per HTTP request:
 
 ```csharp
-builder.Services.AddScoped<IFuncionarioInterface, FuncionarioService>();
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 ```
-
-Isso garante que uma nova instância do serviço seja criada por requisição HTTP.

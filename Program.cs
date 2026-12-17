@@ -1,15 +1,16 @@
 using Microsoft.EntityFrameworkCore;
-using WebApi_video.DataContext;
-using WebApi_video.Service.FuncionarioService;
+using EmployeeManagement.Api.DataContext;
+using EmployeeManagement.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-// Add services to the container.
 
-builder.Services.AddScoped<IFuncionarioInterface, FuncionarioService>();
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 builder.Services.AddControllers();
-// Adiciona o Swagger/OpenAPI
+
+// Swagger/OpenAPI
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
@@ -17,10 +18,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    // Habilita o Swagger no ambiente de desenvolvimento
+    // Swagger UI is only exposed in the development environment
     app.UseSwagger();
     app.UseSwaggerUI();
     app.MapGet("/", () => Results.Redirect("/swagger/index.html"));
